@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Datastar Pro Layout Template</title>
+    <link href="style.css" rel="stylesheet" />
+    <script type="module" src="datastar-inspector.js"></script>
+    <script type="module" src="datastar-pro-rocket.js"></script>
+  </head>
+
+  <body data-class:debug="$debug"
+        data-on-resize="$width = window.innerWidth"
+        class="layout">
+    <header data-show="$head"> Better Layout Version 12 </header>
+
+    <nav  data-attr:popover="$width < 667" >
+      <ul style="margin:0; padding:0; list-style: none;">
+        <li><a href=""> Home </a></li>
+        <li><a href=""> Dashboard</a></li>
+        <li><a href=""> Events </a></li>
+        <hr>
+        <li><a href=""> Favorites </a></li>
+      </ul>
+    </nav>
+
+    <main class="panel" style="background: darkslategrey">            
+      <header style="grid-area:1/1/2/-2;">This is a main pannel</header>
+      <aside  style="grid-area:1/-2/2/-1;">
+        <button data-on:click="$head = !$head">   A </button> 
+        <button data-on:click="$nav = !$nav">     B </button> 
+        <button data-on:click="$aside = !$aside"> C </button> 
+        <button data-on:click="$foot= !$foot">    D </button> 
+      </aside>
+      <section style="grid-area:2/2/-1/-1; background: grey;">
+
+        <template data-rocket:my-counter>
+          <script>
+            $$count = 0  
+          </script>
+          <button data-on:click="$$count++">
+            Count: <span data-text="$$count"></span>
+          </button>
+        </template>
+        <my-counter></my-counter>
+
+      </section>
+      <div style="grid-area: 3/-2/-1/-1"> I can overlap FYI<div>
+    </main>
+
+    <aside id="primary-aside" data-attr:popover="$width < 667" >
+      <strong>Tools</strong>
+      <button data-on:click="$aside = !$aside">X</button>
+      <div><button data-on:click="$debug = !$debug">Debugmode</button></div>
+      <hr>
+      <strong> Signal inspector </strong>
+      <div data-text="'head: '  + ($head)"></div>
+      <div data-text="'nav: '   + ($nav)"></div>
+      <div data-text="'aside: ' + ($aside)"></div>
+      <div data-text="'foot: '  + ($foot)"></div>
+      <div data-text="'debug: ' + ($debug)"></div>  
+      <div data-text="'width: ' + ($width)"></div>  
+    </aside>
+
+    <footer  id="primary-footer" data-show="$foot">Footer</footer>
+
+    
+  </body>
+    
+</html>
+
+
+          
+          

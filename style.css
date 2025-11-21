@@ -1,0 +1,82 @@
+@layer normalize, layout, transitions, debug
+@import url(sanitize.css) layer(normalize); 
+
+/* Core variables */
+:root {
+  --gap: 6px;
+  --speed: 0.35s;       
+  --timing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+
+@layer layout{
+
+  .layout {
+    height: calc(100svh - 2*var(--gap));
+    display: grid;
+    grid-template:
+      "hd   hd   hd" auto
+      "nv   mn   as" 1fr
+      "ft   ft   ft" auto /
+      auto  1fr  auto;
+    overflow: hidden;
+
+    /* Only add margins when the sibling actually exists */
+    > header       {grid-area: hd; margin-bottom: var(--gap); }
+    > nav          {grid-area: nv; margin-right:  var(--gap); }
+    > main         {grid-area: mn; overflow: auto; min-height: 0; height: 100%; }
+    > aside        {grid-area: as; margin-left:   var(--gap); }
+    > footer       {grid-area: ft; margin-top:    var(--gap); }
+    > * { overflow: auto; min-height: 0; }
+  }
+
+  .panel {
+    display: grid;
+    grid-template: auto 1fr auto / auto 1fr auto;
+    overflow: hidden;
+    height: 100%;
+  }
+
+}
+
+@layer debug{ .debug:hover * { outline: 1px solid rgba(220, 20,60,0.4) ; outline-offset: -1px; } }
+
+
+
+@layer transitions.dialogs {
+
+  /* Hardware acceleration */
+  dialog {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    contain: paint;
+  }
+
+  /* Unique view-transition-name per drawer */
+  body > nav    > dialog { view-transition-name: nav-drawer;    }
+  body > aside  > dialog { view-transition-name: aside-drawer;  }
+  body > footer > dialog { view-transition-name: footer-drawer; }
+
+  /* Keyframes */
+  @keyframes fadeIn      { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeOut     { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes slideInLeft  { from { transform: translateX(-100%); } }
+  @keyframes slideOutLeft { to   { transform: translateX(-100%); } }
+  @keyframes slideInRight { from { transform: translateX(100%); } }
+  @keyframes slideOutRight{ to   { transform: translateX(100%); } }
+  @keyframes slideInUp    { from { transform: translateY(100%); } }
+  @keyframes slideOutDown { to   { transform: translateY(100%); } }
+
+  /* Left drawer */
+  ::view-transition-old(nav-drawer)    { animation: 0.35s ease both fadeOut,     0.35s ease both slideOutLeft; }
+  ::view-transition-new(nav-drawer)    { animation: 0.35s ease both fadeIn,      0.35s ease both slideInLeft; }
+
+  /* Right drawer */
+  ::view-transition-old(aside-drawer)  { animation: 0.35s ease both fadeOut,     0.35s ease both slideOutRight; }
+  ::view-transition-new(aside-drawer)  { animation: 0.35s ease both fadeIn,      0.35s ease both slideInRight; }
+
+  /* Bottom sheet */
+  ::view-transition-old(footer-drawer) { animation: 0.35s ease both fadeOut,     0.35s ease both slideOutDown; }
+  ::view-transition-new(footer-drawer) { animation: 0.35s ease both fadeIn,      0.35s ease both slideInUp; }
+
+}
