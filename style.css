@@ -1,4 +1,4 @@
-@layer normalize, layout, transitions, debug
+@layer normalize, layout, transitions, debug, important
 @import url(sanitize.css) layer(normalize); 
 
 /* Core variables */
@@ -37,11 +37,18 @@
     height: 100%;
   }
 
+  .box {
+    border: 1px solid #333;
+    border-radius: 12px;
+  }
+
 }
 
 @layer debug{ .debug:hover * { outline: 1px solid rgba(220, 20,60,0.4) ; outline-offset: -1px; } }
 
-
+@layer important {
+  .vh  { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap;}
+}
 
 @layer transitions.dialogs {
 
