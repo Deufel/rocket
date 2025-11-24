@@ -9,61 +9,89 @@
     <script type="module" src="datastar-pro-rocket.js"></script>
   </head>
 
-  <body data-class:debug="$debug"
-        data-on-resize="$width = window.innerWidth"
-        class="layout"
+  <body
+    class="layout"
+    style="margin:var(--gap); height: calc(100svh - 2*var(--gap))"
+    data-class:debug="$debug"
+    data-on-resize="$width = window.innerWidth"
   >
 
-    <header id="header" class="panel box">
+    <header 
+      id="header" 
+      class="panel box"
+      style="grid-area:1/1/2/4"
+    >
 
-      <div style="grid-area:1/1/2/2; inset:0; margin:auto; ">
-        <button data-on:click="$nav = !$nav">     B </button> 
+      <div style="grid-area:1/1/-1/2; inset:0; margin:auto; ">
+        <button data-on:click__viewtransition="$_nav= !$_nav" >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus" style="transition: transform 0.3s ease;" data-style:transform="$_nav ? 'rotate(135deg)' : ''">
+            <path d="M5 12h14"/><path d="M12 5v14"/>
+          </svg>
+        </button> 
       </div>
 
-      <div style="grid-area:1/2/2/3">
+      <div style="grid-area:1/2/-1/3">
         <h1 style="margin:0; display:inline-block">Layout Demo</h1>
         <small>with <a href="data-star.dev">data-star</a></small>
       </div>
 
-      <div style="grid-area:1/-2/2/-1;inset:0; margin:auto;">
-        <button data-on:click="$aside = !$aside"> C </button>
-        <button data-on:click="$foot  = !$foot">    D </button>
+      <div style="grid-area:1/-2/-1/-1;inset:0; margin:auto;">
+        <button data-on:click__viewtransition="$_aside = !$_aside"> C </button>
+        <button data-on:click__viewtransition="$_footer  = !$_footer">    D </button>
       </div>
 
     </header>
 
 <!--    <nav  data-attr:popover="$width < 667" >  -->
-    <nav id="nav" class="box" data-show="$nav" style="display:none">
-      <ul style="margin:0; padding:0; list-style: none;">
-        <li><a data-on:click="@get('/rts/map.html')">Map</a></li>
-        <li><a href="./rts/map.html">Map</a></li>
-        <li><a href=""> Dashboard</a></li>
-        <li><a href=""> Events </a></li>
-        <hr>
-        <li><a href=""> Favorites </a></li>
-      </ul>
+    <nav id="nav" class="box" data-show="$_nav" style="display:none;" 
+      data-style:grid-area="(2 + ($_header ? 1 : 0)) + '/1/' + (3 + ($_footer ? 0 : 1)) + '/2'" >
+        <div>
+          <button data-on:click="$_nav-wide= !$_nav-wide">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease;" data-style:transform="$_nav-wide ? 'rotate(180deg)' : ''">
+                        <path d="m11 17-5-5 5-5"/>
+                        <path d="m18 17-5-5 5-5"/>
+   </svg>
+          </button>
+
+
+
+
+        </div>
+        <ul style="margin:0; padding:0; list-style: none;">
+          <li><a data-on:click="@get('/rts/home.html')">Home</a></li>
+          <li><a data-on:click="@get('/rts/map.html')">Map</a></li>
+          <li><a data-on:click="@get('/rts/hr.html')">hr</a></li>
+        </ul>
+      </section>
     </nav>
 
-    <main id="main" class="panel box" style="background: dodgerblue">            
+    <main id="main" class="panel box" style="background: dodgerblue"
+data-style:grid-area="(2 + ($_header ? 1 : 0)) + '/' + (1 + ($_nav ? 1 : 0)) + '/' + (3 + ($_footer ? 0 : 1)) + '/' + (3 + ($_aside ? 0 : 1))"
+      data-init="@get('/rts/home.html')"
+    >            
+      
 
     </main>
 
 
-    <aside id="aside" class="box" data-show="$aside" style="display:none">
+    <aside id="aside" class="box"  style="display:none;"
+      data-style:grid-area="(2 + ($_header ? 1 : 0)) + '/3/' + (3 + ($_footer ? 0 : 1)) + '/4'"
+      data-show="$_aside">
       <strong>Tools</strong>
       <div><button data-on:click="$debug = !$debug">debug</button></div>
       <hr>
       <strong> Signal inspector </strong>
-      <div data-text="'head: '  + ($head)"></div>
-      <div data-text="'nav: '   + ($nav)"></div>
-      <div data-text="'aside: ' + ($aside)"></div>
-      <div data-text="'foot: '  + ($foot)"></div>
-      <div data-text="'debug: ' + ($debug)"></div>  
+      <div data-text="'header: '  + ($_head)"></div>
+      <div data-text="'nav: '   + ($_nav)"></div>
+      <div data-text="'aside: ' + ($_aside)"></div>
+      <div data-text="'footer: '  + ($_footer)"></div>
+      <div data-text="'debug: ' + ($_debug)"></div>  
       <div data-text="'width: ' + ($width)"></div>  
     </aside>
     
 
-    <footer id="footer" class="box" data-show="$foot" style="display:none">
+    <footer id="footer" class="box" data-show="$_footer" style="display:none; grid-area: 3/1/4/4;">
+     <p>Footer...
     </footer>
 
 
@@ -131,7 +159,6 @@
       </template>
 
     </div>
-    <datastar-inspector></datastar-inspector>
   </body>
     
 </html>

@@ -1,47 +1,85 @@
-@layer normalize, layout, transitions, debug, important
+@layer normalize, layout, transitions, components, debug, important
 @import url(sanitize.css) layer(normalize); 
 
 /* Core variables */
 :root {
-  --gap: 6px;
+  --gap: 4px;
   --speed: 0.35s;       
   --timing: cubic-bezier(0.2, 0, 0, 1);
+  --border-color: blue;
+  --border-size-1: 1px;
+
+  --font-size-00: .5rem;
+  --font-size-0: .75rem;
+  --font-size-1: 1rem;
+  --font-size-2: 1.1rem;
+  --font-size-3: 1.25rem;
+  --font-size-4: 1.5rem;
 }
 
 
 @layer layout{
-
   .layout {
-    height: calc(100svh - 2*var(--gap));
+    height: calc(100svh - var(--gap));
     display: grid;
-    grid-template:
-      "hd   hd   hd" auto
-      "nv   mn   as" 1fr
-      "ft   ft   ft" auto /
-      auto  1fr  auto;
+    grid-template:auto 1fr auto / auto 1fr auto;
     overflow: hidden;
-
-    /* Only add margins when the sibling actually exists */
-    > header       {grid-area: hd; margin-bottom: var(--gap); }
-    > nav          {grid-area: nv; margin-right:  var(--gap); }
-    > main         {grid-area: mn; overflow: auto; min-height: 0; height: 100%; }
-    > aside        {grid-area: as; margin-left:   var(--gap); }
-    > footer       {grid-area: ft; margin-top:    var(--gap); }
-    > * { overflow: auto; min-height: 0; }
+    gap: var(--gap)
   }
-
   .panel {
     display: grid;
     grid-template: auto 1fr auto / auto 1fr auto;
     overflow: hidden;
     height: 100%;
   }
-
   .box {
     border: 1px solid #333;
-    border-radius: 12px;
+    border-radius: 6px;
+  }
+}
+
+@layer components{
+    /* ICON BUTTON */
+    /* Target buttons that contain ONLY an <svg> (and nothing else, not even text or whitespace that matters) */
+  button:has(> svg:only-child) {
+    /* Kill all default button styles */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    background-color: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Remove default focus outline but give a nice accessible one back */
+    outline: none;
   }
 
+  /* Nice accessible focus ring only for these icon buttons */
+  button:has(> svg:only-child):focus-visible {
+    outline: 2px solid #0066ff;
+    outline-offset: 2px;
+    border-radius: 4px; /* adjust if you add border-radius elsewhere */
+  }
+
+  /* Make the SVG behave perfectly */
+  button:has(> svg:only-child) svg {
+    display: block;           /* removes the tiny underline space */
+    pointer-events: none;     /* SVG itself doesn’t block clicks */
+
+
+    & svg:not([fill="none"]) {
+        fill: currentColor;
+    }
+
+    & svg[stroke] {
+        stroke: currentColor;
+    }
+  }
 }
 
 @layer debug{ .debug:hover * { outline: 1px solid rgba(220, 20,60,0.4) ; outline-offset: -1px; } }
