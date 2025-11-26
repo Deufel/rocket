@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rockets Demos</title>
+    <link href="style.css" rel="stylesheet" />
+    <script type="module" src="datastar-inspector.js"></script>
+    <script type="module" src="datastar-pro-rocket.js"></script>
+  </head>
+
+  <body
+    class="layout theme-dodger-tint"
+    data-class:debug="$debug"
+    data-signals="{_header: true, _nav: true, _footer: false, _aside: true}"
+    data-on-resize="$_width = window.innerWidth"
+  >
+    
+    <header 
+      id="header" 
+      class="panel box"
+      style="grid-area:1/1/2/4"
+    >
+      <!-- ----- HEADER LEFT ----- -->
+      <div style="grid-area:1/1/-1/2; inset:0; margin:auto; ">
+        <button 
+          class="icon-button"
+          aria-label="menu toggle"
+          data-on:click__viewtransition="$_nav= !$_nav"
+          >
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus" style="transition: transform 0.3s ease;" data-style:transform="$_nav ? 'rotate(135deg)' : ''"> <path d="M5 12h14"/><path d="M12 5v14"/> </svg>
+          </span>
+          Nav
+        </button>
+        <button> <span></span>text </button>
+      </div>
+      <!-- ----- HEADER MIDDLE----- -->
+      <div style="grid-area:1/2/-1/3">
+        <strong style="margin:0; display:inline-block">Rocket Demo</strong>
+        <small>with <a href="data-star.dev">data-star</a></small>
+      </div>
+
+      <!-- ----- HEADER RIGHT----- -->
+      <div style="grid-area:1/-2/-1/-1;inset:0; margin:auto;">
+        <button data-on:click="$_aside   = !$_aside"> Aside</button>
+        <button data-on:click="$_footer  = !$_footer"> Footer</button>
+      </div>
+    </header>
+
+<!--    <nav  data-attr:popover="$_width < 667" >  -->
+  <nav id="nav" class="box" data-show="$_nav" style="display:none;" 
+    data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/1/' + (3 + ($_footer ? 0 : 1)) + '/2'"
+    data-init="$_nav-wide = true"
+  >
+    <div>
+      <button data-on:click="$_nav-wide= !$_nav-wide" style="transition: transform 0.3s ease;" data-style:transform="$_nav-wide ? 'rotate(180deg)' : ''">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-left-icon lucide-chevrons-left"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+      </button>
+    </div>
+      <ul style="margin:0; padding:0; list-style: none;">
+        <li data-on:click="@get('/index.html')" style="cursor: pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <a data-show="$_nav-wide">&nbsp;Home</a>
+        </li>
+      </ul>
+  </nav>
+
+  <main id="main" data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/' + (1 + ($_nav ? 1 : 0)) + '/' + (3 + ($_footer ? 0 : 1)) + '/' + (3 + ($_aside ? 0 : 1))" >
+
+<template data-rocket:tag-pill
+          data-shadow-open
+          data-props:label="string|trim|required!">
+  <style>
+    .icon-button{
+        display: inline-grid;
+        align-items: center;
+        gap: .4em;
+        grid-auto-columns: max-content;
+        grid-auto-flow: column;
+        padding: .6em 1em;
+        background: #333;
+        color: #fff;
+        border: none;
+        border-radius: .6em;
+        cursor: pointer;
+        font: inherit;
+        /* NO line-height hack needed! */
+    }
+
+    /* THE MAGIC - wrapper becomes invisible to layout */
+    .icon-button > span {
+        display: contents;
+    }
+
+    /* SVG styling */
+    .icon-button svg {
+        width: 1.2em;
+        height: 1.2em;
+        display: block;
+    }
+
+    /* Icon-only button variant */
+    .icon-button:has(> span:only-child) { padding: .6em; }
+
+    /* Button variants (optional) */
+    button:hover {
+        background: #444;
+    }
+
+    button:active {
+        background: #222;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+  </style>
+  <button class="icon-">
+    <span class="dot"></span>
+    <span data-text="$$label"></span>
+  </div>
+</template>
+
+<!-- Styles are fully encapsulated, but devtools and test harnesses can still inspect the .pill element via element.shadowRoot -->
+<tag-pill data-attr:label="'Shadow-ready'"></tag-pill>
+
+  </main>
+
+  <aside id="aside" class="box"  style="display:none;"
+    data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/3/' + (3 + ($_footer ? 0 : 1)) + '/4'"
+    data-show="$_aside">
+    <strong>Tools</strong>
+    <div><button data-on:click="$debug = !$debug">debug</button></div>
+    <hr>
+    <strong> Signal inspector </strong>
+    <div data-text="'header: '  + ($_header)"></div>
+    <div data-text="'nav: '   + ($_nav)"></div>
+    <div data-text="'nav_wide: ' + ($_nav-wide)"></div>  
+    <div data-text="'aside: ' + ($_aside)"></div>
+    <div data-text="'footer: '  + ($_footer)"></div>
+    <div data-text="'width: ' + ($_width)"></div>  
+      <hr>
+      <my-timer></my-timer>
+  </aside>
+    
+
+  <footer id="footer" class="box" data-show="$_footer" style="display:none; grid-area: 3/1/4/4;">
+      <template data-rocket:my-timer
+          data-props:seconds="int|=0"
+          data-props:running="boolean|=false"
+          data-props:interval="int|=1000"
+      >
+        <script>
+          $$minutes = computed(() => Math.floor($$seconds / 60))
+          $$displayTime = computed(() => {
+            const m = String($$minutes).padStart(2, '0')
+            const s = String($$seconds % 60).padStart(2, '0')
+            return m + ':' + s
+          })
+          
+          let intervalId
+          effect(() => {
+            if ($$running) {
+              intervalId = setInterval(() => $$seconds++, $$interval)
+            } else {
+              clearInterval(intervalId)
+            }
+          })
+          
+          // Cleanup when component is removed
+          onCleanup(() => {
+            clearInterval(intervalId)
+          })
+        </script>
+        
+        <div>
+          <h2 data-text="$$displayTime"></h2>
+          <button data-on:click="$$running = !$$running" 
+                  data-text="$$running ? 'Stop' : 'Start'">
+          </button>
+          <button data-on:click="$$seconds = 0">Reset</button>
+      </div>
+      </template>
+
+      <my-timer>
+      </my-timer>
+
+
+
+  </footer>
+
+
+  </body>
+    
+</html>
+

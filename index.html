@@ -10,155 +10,88 @@
   </head>
 
   <body
-    class="layout"
-    style="margin:var(--gap); height: calc(100svh - 2*var(--gap))"
+    class="layout theme-dodger-tint"
     data-class:debug="$debug"
-    data-on-resize="$width = window.innerWidth"
+    data-signals="{_header: true, _nav: true, _footer: false, _aside: false, theme: 'light'}"
+    data-on-resize="$_width = window.innerWidth"
   >
 
+    <div class="vh">
+      <div id="rocket-content" data-init="@get('/rocket/all.html')"></div>
+    </div>
+    
     <header 
       id="header" 
       class="panel box"
       style="grid-area:1/1/2/4"
     >
-
+      <!-- ----- HEADER LEFT ----- -->
       <div style="grid-area:1/1/-1/2; inset:0; margin:auto; ">
-        <button data-on:click__viewtransition="$_nav= !$_nav" >
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus" style="transition: transform 0.3s ease;" data-style:transform="$_nav ? 'rotate(135deg)' : ''">
-            <path d="M5 12h14"/><path d="M12 5v14"/>
-          </svg>
-        </button> 
+        <button 
+          class="icon-button"
+          aria-label="menu toggle"
+          data-on:click__viewtransition="$_nav= !$_nav"
+          >
+          <span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus" style="transition: transform 0.3s ease;" data-style:transform="$_nav ? 'rotate(135deg)' : ''"> <path d="M5 12h14"/><path d="M12 5v14"/> </svg>
+          </span>
+          Nav
+        </button>
+        <button> <span></span>text </button>
+        <btn-icon icon="plus" text="Add Item"></btn-icon>
+        <btn-icon icon="trash"></btn-icon>
       </div>
-
+      <!-- ----- HEADER MIDDLE----- -->
       <div style="grid-area:1/2/-1/3">
-        <h1 style="margin:0; display:inline-block">Layout Demo</h1>
+        <strong style="margin:0; display:inline-block">Layout Demo</strong>
         <small>with <a href="data-star.dev">data-star</a></small>
       </div>
 
+      <!-- ----- HEADER RIGHT----- -->
       <div style="grid-area:1/-2/-1/-1;inset:0; margin:auto;">
-        <button data-on:click__viewtransition="$_aside = !$_aside"> C </button>
-        <button data-on:click__viewtransition="$_footer  = !$_footer">    D </button>
+        <button data-on:click__viewtransition="$_aside = !$_aside">
+          <span></span>Aside</button>
+        <button data-on:click__viewtransition="$_footer  = !$_footer">Footer</button>
       </div>
-
     </header>
 
-<!--    <nav  data-attr:popover="$width < 667" >  -->
-    <nav id="nav" class="box" data-show="$_nav" style="display:none;" 
-      data-style:grid-area="(2 + ($_header ? 1 : 0)) + '/1/' + (3 + ($_footer ? 0 : 1)) + '/2'" >
-        <div>
-          <button data-on:click="$_nav-wide= !$_nav-wide">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease;" data-style:transform="$_nav-wide ? 'rotate(180deg)' : ''">
-                        <path d="m11 17-5-5 5-5"/>
-                        <path d="m18 17-5-5 5-5"/>
-   </svg>
-          </button>
+<!--    <nav  data-attr:popover="$_width < 667" >  -->
+  <nav id="nav" class="box" data-show="$_nav" style="display:none;" data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/1/' + (3 + ($_footer ? 0 : 1)) + '/2'" >
+    <ul>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket-icon lucide-rocket"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+          <a href="/rocket.html"> Rocket Demo</a>
+          <a href="/demo.html"> Layout Demo</a>
+        </li>
 
+    </ul>
+  </nav>
 
+  <main id="main" data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/' + (1 + ($_nav ? 1 : 0)) + '/' + (3 + ($_footer ? 0 : 1)) + '/' + (3 + ($_aside ? 0 : 1))" >
+    <article id="main-content" data-init="@get('/rts/home.html')"></article>
+  </main>
 
-
-        </div>
-        <ul style="margin:0; padding:0; list-style: none;">
-          <li><a data-on:click="@get('/rts/home.html')">Home</a></li>
-          <li><a data-on:click="@get('/rts/map.html')">Map</a></li>
-          <li><a data-on:click="@get('/rts/hr.html')">hr</a></li>
-        </ul>
-      </section>
-    </nav>
-
-    <main id="main" class="panel box" style="background: dodgerblue"
-data-style:grid-area="(2 + ($_header ? 1 : 0)) + '/' + (1 + ($_nav ? 1 : 0)) + '/' + (3 + ($_footer ? 0 : 1)) + '/' + (3 + ($_aside ? 0 : 1))"
-      data-init="@get('/rts/home.html')"
-    >            
-      
-
-    </main>
-
-
-    <aside id="aside" class="box"  style="display:none;"
-      data-style:grid-area="(2 + ($_header ? 1 : 0)) + '/3/' + (3 + ($_footer ? 0 : 1)) + '/4'"
-      data-show="$_aside">
-      <strong>Tools</strong>
-      <div><button data-on:click="$debug = !$debug">debug</button></div>
-      <hr>
-      <strong> Signal inspector </strong>
-      <div data-text="'header: '  + ($_head)"></div>
-      <div data-text="'nav: '   + ($_nav)"></div>
-      <div data-text="'aside: ' + ($_aside)"></div>
-      <div data-text="'footer: '  + ($_footer)"></div>
-      <div data-text="'debug: ' + ($_debug)"></div>  
-      <div data-text="'width: ' + ($width)"></div>  
-    </aside>
+  <aside id="aside" class="box"  style="display:none;"
+    data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/3/' + (3 + ($_footer ? 0 : 1)) + '/4'"
+    data-show="$_aside">
+    <strong>Tools</strong>
+    <div><button data-on:click="$debug = !$debug">debug</button></div>
+    <hr>
+    <strong> Signal inspector </strong>
+    <div data-text="'header: '  + ($_header)"></div>
+    <div data-text="'nav: '   + ($_nav)"></div>
+    <div data-text="'nav_wide: ' + ($_nav-wide)"></div>  
+    <div data-text="'aside: ' + ($_aside)"></div>
+    <div data-text="'footer: '  + ($_footer)"></div>
+    <div data-text="'width: ' + ($_width)"></div>  
+  </aside>
     
 
-    <footer id="footer" class="box" data-show="$_footer" style="display:none; grid-area: 3/1/4/4;">
-     <p>Footer...
-    </footer>
+  <footer id="footer" class="box" data-show="$_footer" style="display:none; grid-area: 3/1/4/4;">
+    <p>Footer...
+  </footer>
 
 
-    <div id="web-comps" class="vh"> 
-
-
-      <template data-rocket:google-map
-                data-props:lat="float|=26.1420"
-                data-props:lng="float|=-81.7948"
-                data-props:zoom="int|min:1|max:20|=13"
-                data-props:apikey="string|="
-                data-props:mapid="string|="
-                data-props:markers="json|=[]"
-                data-import-esm:loader="https://cdn.jsdelivr.net/npm/@googlemaps/js-api-loader@1.16.2/+esm">
-        <script>
-          $$mapInstance = null
-          let markerInstances = []
-          
-          effect(() => {
-            if (!$$mapDiv || !loader) {
-              return
-            }
-            
-            const { Loader } = loader
-            const mapLoader = new Loader({
-              apiKey: $$apikey,
-              version: "weekly"
-            })
-            
-            mapLoader.load().then(async () => {
-              const { Map } = await google.maps.importLibrary("maps")
-              const { AdvancedMarkerElement } = await google.maps.importLibrary("marker")
-              
-              $$mapInstance = new Map($$mapDiv, {
-                center: { lat: $$lat, lng: $$lng },
-                zoom: $$zoom,
-                mapId: $$mapid
-              })
-              
-              // Clear existing markers
-              markerInstances.forEach(m => m.setMap(null))
-              markerInstances = []
-              
-              // Add new markers
-              $$markers.forEach(markerData => {
-                const marker = new AdvancedMarkerElement({
-                  position: { lat: markerData.lat, lng: markerData.lng },
-                  map: $$mapInstance,
-                  title: markerData.title
-                })
-                markerInstances.push(marker)
-              })
-            })
-          })
-          
-          onCleanup(() => {
-            markerInstances.forEach(m => m.setMap(null))
-            if ($$mapInstance) {
-              $$mapInstance = null
-            }
-          })
-        </script>
-
-        <div data-ref="mapDiv" style="width: 100%; height: 100%;"></div>
-      </template>
-
-    </div>
   </body>
     
 </html>

@@ -1,39 +1,30 @@
-<main id="main" class="panel box" style="background: none"
-data-style:grid-area="(2 + ($_header ? 1 : 0)) + '/' + (1 + ($_nav ? 1 : 0)) + '/' + (3 + ($_footer ? 0 : 1)) + '/' + (3 + ($_aside ? 0 : 1))"
-    >            
+<article id="main-content" class="panel box">
 
-  <div style="grid-area:1/1/2/2; inset:0; margin:auto; "
-    >
+  <div style="grid-area:1/1/2/2; inset:0; margin:auto; " >
     <h2 style="display: inline-block">Map</h2>
   </div>
 
   <div style="grid-area:1/3/2/4; inset:0; margin:auto; " >
-    <label>
-      <input type="checkbox" value="sampling" data-bind="selectedTypes" checked />
-    </label>
-    <label>
-      <input type="checkbox" value="activation" data-bind="selectedTypes" checked />
-    </label>
+    <span>Filter</span>
+    <span>My Events</span>
   </div>
 
-  <google-map style="grid-area:2/1/4/4;"
-    data-attr:apikey="'AIzaSyBnnhgt1TV5jqPST8-eIdxYGkrVpB7s9j8'"
-    data-attr:mapid="'a4d28c10d139d5a13719585d'"
-    data-attr:lat="'26.1420'"
-    data-attr:lng="'-81.7948'"
-    data-attr:zoom="'13'"
-    data-attr:markers="[
-  {lat: 26.1420, lng: -81.7948, title: 'USS Nemo Restaurant', type: 'sampling', brand: 'Brand A', date: '2024-01-15'},
-  {lat: 26.1392, lng: -81.7987, title: 'The Local', type: 'activation', brand: 'Brand B', date: '2024-01-20'},
-  {lat: 26.1445, lng: -81.7965, title: 'Barbatella', type: 'sampling', brand: 'Brand A', date: '2024-02-10'},
-  {lat: 26.1380, lng: -81.7920, title: 'Sea Salt', type: 'activation', brand: 'Brand C', date: '2024-02-15'},
-  {lat: 26.1456, lng: -81.8012, title: 'Campiello', type: 'sampling', brand: 'Brand B', date: '2024-03-01'}]"
-  </google-map>
+  <div style="grid-area:2/1/-1/-1; border-radius: 4px;">
+    <google-map
+      data-attr:apikey="'AIzaSyBnnhgt1TV5jqPST8-eIdxYGkrVpB7s9j8'"
+      data-attr:mapid="'a4d28c10d139d5a13719585d'"
+      data-attr:lat="'26.1420'"
+      data-attr:lng="'-81.7948'"
+      data-attr:zoom="'13'"
+      data-attr:markers="[
+    {lat: 26.1420, lng: -81.7948, title: 'USS Nemo Restaurant', type: 'sampling', brand: 'Brand A', date: '2024-01-15'},
+    {lat: 26.1392, lng: -81.7987, title: 'The Local', type: 'activation', brand: 'Brand B', date: '2024-01-20'},
+    {lat: 26.1445, lng: -81.7965, title: 'Barbatella', type: 'sampling', brand: 'Brand A', date: '2024-02-10'},
+    {lat: 26.1380, lng: -81.7920, title: 'Sea Salt', type: 'activation', brand: 'Brand C', date: '2024-02-15'},
+    {lat: 26.1456, lng: -81.8012, title: 'Campiello', type: 'sampling', brand: 'Brand B', date: '2024-03-01'}]"
+    </google-map>
+  </div>
 
+  <div style="grid-area:3/3/4/4"> localhost:7777/home/</div>
 
-
-
-</main>
-
-<!-- index.html -->
-<!-- home.html-->
+</article>

@@ -1,0 +1,50 @@
+@layer theme {
+
+  :where(html) {
+    --gap: var(--size-1);
+  }
+  
+  /* ============================================= */
+  /*   Subtle Dodgerblue-Tinted Gray Theme         */
+  /*   (works in light + dark, perfect contrast)   */
+  /* ============================================= */
+
+  :where(html.theme-dodger-tint),
+  :where(html.theme-dodger-tint.theme-dark) {
+    /* ←←← Your single source of truth for the tint color */
+    --tint: dodgerblue;           /* you can change this to any color */
+    --tint-strength-light: 6%;    /* how strong the tint is in light mode */
+    --tint-strength-dark:  8%;    /* a bit stronger in dark mode (looks great) */
+    
+    /* Primary / links */
+    --primary: var(--tint);
+    --link: var(--tint);
+    --link-visited: color-mix(in oklch, var(--tint) 80%, purple);
+    --scrollthumb-color: var(--tint);
+    --border-color: color-mix(in oklch, var(--tint) 30%, var(--gray-8));
+
+    /* ────── LIGHT MODE ────── */
+    --surface-1: color-mix(in oklch, var(--tint) var(--tint-strength-light), var(--gray-0));
+    --surface-2: color-mix(in oklch, var(--tint) var(--tint-strength-light), var(--gray-2));
+    --surface-3: color-mix(in oklch, var(--tint) var(--tint-strength-light), var(--gray-3));
+    --surface-4: color-mix(in oklch, var(--tint) var(--tint-strength-light), var(--gray-4));
+    
+    --text-1: color-mix(in oklch, var(--tint) 10%, var(--gray-12));
+    --text-2: color-mix(in oklch, var(--tint) 8%,  var(--gray-11));
+    
+    color-scheme: light;
+  }
+
+  /* ────── DARK MODE OVERRIDE ────── */
+  :where(html.theme-dodger-tint.theme-dark) {
+    --surface-1: color-mix(in oklch, var(--tint) var(--tint-strength-dark), var(--gray-12));
+    --surface-2: color-mix(in oklch, var(--tint) var(--tint-strength-dark), var(--gray-11));
+    --surface-3: color-mix(in oklch, var(--tint) var(--tint-strength-dark), var(--gray-10));
+    --surface-4: color-mix(in oklch, var(--tint) var(--tint-strength-dark), var(--gray-9));
+    
+    --text-1: color-mix(in oklch, var(--tint) 12%, var(--gray-1));
+    --text-2: color-mix(in oklch, var(--tint) 10%, var(--gray-3));
+    
+    color-scheme: dark;
+  }
+}
