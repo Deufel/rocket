@@ -4,9 +4,10 @@
 @import "stellar.css"     layer(stellar);
 @import "theme.css"       layer(theme);
 @import "layout.css"      layer(layout);
+@import "scrollbar.css"   layer(layout);
 @import "transitions.css" layer(transitions);
-@import "components.css"  layer(components);
+@import "badge.css"  layer(components);
 @import "debug.css"       layer(debug);
-@import "utils.css"   layer(utils);
+@import "utils.css"       layer(utils);
 
 

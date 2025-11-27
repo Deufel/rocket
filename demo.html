@@ -5,50 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>A Datastar Pro Layout Template</title>
     <script type="module" src="datastar-pro-rocket.js"></script>
+
   </head>
 
   <body
-    class=""
-    style="display:gird; grid-template: auto 1fr auto / auto 1fr auto;"
-    data-class:debug="$_debug"
-    data-signals="{_header: true, _nav: true, _footer: false, _aside: false, theme: 'light'}"
-    data-on-resize="$_width = window.innerWidth"
+    style="background: lightgrey; margin:0; height: 100svh; display:grid; grid-template: auto 1fr auto / auto 1fr auto; gap: 0.5em;  "
+    data-signals="{_header: true, _nav: true, _footer: false, _aside: false}"
   >
     
     <header 
-      style="display:none;"
+      style="background: white; border-radius: 0.5em; border: 1px solid red; display:none; grid-area: 1/1/2/4"
       data-show="$_header"
-      data-style:grid-area="(1/1/($_header ? 2 : 1)/4"
     >
       <h1>Header</h1>
     </header>
 
     <nav 
-      style="display:none;"
+      style="background: white; border-radius: 0.5em; border: 1px solid red; display:none;"
       data-show="$_nav" 
-      data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/1/' + (3 + ($_footer ? 0 : 1)) + '/2'"
+      data-style:grid-area="`${1+$_header}/1/${3+!$_footer}/2`"
     >
       <ul>
-        <li>
-          <a href="data-star.dev">Home</a>
-        </li>
+        <li> <a href="/index.html">Index</a> </li>
+        <li> <a href="">Dashboard</a> </li>
+        <li> <a href="">Calendar</a> </li>
+        <li> <a href="">Notes</a> </li>
+        <hr>
+        <li> <a href="">Settings</a> </li>
       </ul>
     </nav>
 
     <main 
-      data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/' + (1 + ($_nav ? 1 : 0)) + '/' + (3 + ($_footer ? 0 : 1)) + '/' + (3 + ($_aside ? 0 : 1))"
+      style="background: white; border-radius: 0.5em; border: 1px solid red"
+      data-style:grid-area="`${1+$_header}/${1+$_nav}/${3+!$_footer}/${3+!$_aside}`"
     >
       <H2>Main</H2>
+      <code data-text="`grid-area ${1+$_header}/${1+$_nav}/${3+!$_footer}/${3+!$_aside}`" ></code>
       <button data-on:click="$_header = !$_header">Header</button>
       <button data-on:click="$_nav    = !$_nav">Nav</button>
       <button data-on:click="$_aside  = !$_aside">Aside</button>
       <button data-on:click="$_footer = !$_footer">Footer</button>
+      <button><a href="">REFRESH</a></button>
     </main>
 
     <aside 
-      style="display:none;"
-      data-style:grid-area="(1 + ($_header ? 1 : 0)) + '/3/' + (3 + ($_footer ? 0 : 1)) + '/4'"
+      style="background: white; border-radius: 0.5em; border: 1px solid red; display:none;"
       data-show="$_aside"
+      data-style:grid-area="`${1+$_header}/3/${3+!$_footer}/4`"
     >
       <h3>Signal Inspector</h3>
       <hr>
@@ -60,7 +63,8 @@
       
 
     <footer 
-      style="display:none; grid-area: 3/1/4/4;"
+      style="background: white; border-radius: 0.5em; border: 1px solid red;"
+      data-style:grid-area="'3/1/4/4'"
       data-show="$_footer"
     >
       <small>Footer</small>
