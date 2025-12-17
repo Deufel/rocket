@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Datastar Pro Page</title>
+    <link href="stellar.css" rel="stylesheet" />
+    <!-- <script type="module" src="datastar-inspector.js"></script> -->
+    <script type="module" src="datastar-pro-rocket.js"></script>
+  </head>
+
+  <body
+    data-signals="{_header: true, _nav: true, _footer: false, _aside: false, _theme: 'light'}"
+    data-on-resize="$_width = window.innerWidth; $_height = window.innerHeight"
+  >
+    <header id="header" style="grid-area:1/1/2/4" >
+      <div
+          class="panel box"
+          style="display: grid;" 
+        >
+          <!-- ----- HEADER LEFT----- -->
+          <div style="grid-area:1/1/-1/2; ">
+            <button data-on:click="$_nav= !$_nav" >
+              <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-menu-icon lucide-square-menu"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h10"/></svg>
+            </button>
+          </div>
+
+          <!-- ----- HEADER MIDDLE----- -->
+          <div style="grid-area:1/2/-1/3">
+            <strong style="margin:0; display:inline-block">Layout Demo</strong>
+            <small>with <a href="data-star.dev">data-star</a></small>
+          </div>
+
+          <!-- ----- HEADER RIGHT----- -->
+          <div style="grid-area:1/3/-1/4; ">
+            <button data-on:click__viewtransition="$_aside = !$_aside">
+              <span></span>Aside</button>
+            <button data-on:click__viewtransition="$_footer  = !$_footer">Footer</button>
+          </div>
+
+      </div>
+    </header>
+
+<!--    <nav  data-attr:popover="$_width < 667" >  -->
+  <nav 
+    class="box v-stack" 
+    data-class:vh="!$_nav"
+    data-style:grid-area="`${1+$_header}/1/${3+!$_footer}/2`"
+  >
+        <p>nav &gt header </p>
+      <a href="/index.html">
+        <span>Home</span>
+      </a>
+  </nav>
+
+  <main 
+    class="box"
+    data-style:grid-area="`${1+$_header}/${1+$_nav}/${3+!$_footer}/${3+!$_aside}`"
+    >
+<template data-rocket:code-input
+          data-props:initialCode="string|=print('Hello, World!')"
+          data-import:cmView="https://cdn.jsdelivr.net/npm/@codemirror/view@6/+esm"
+          data-import:cmState="https://cdn.jsdelivr.net/npm/@codemirror/state@6/+esm"
+          data-import:cmPython="https://cdn.jsdelivr.net/npm/@codemirror/lang-python@6/+esm"
+          data-import:cmBasic="https://cdn.jsdelivr.net/npm/codemirror@6/+esm"
+>
+  <script>
+    $$code = $$initialCode
+    let editorView = null
+    let updating = false
+    const editorEl = $$editorNode
+    if (!editorEl) { console.error('[CodeInput] Editor element not found'); return }
+    
+    function initEditor() {
+      if (typeof cmView === 'undefined' || typeof cmState === 'undefined' || typeof cmPython === 'undefined' || typeof cmBasic === 'undefined') {
+        requestAnimationFrame(initEditor)
+        return
+      }
+      const updateListener = cmView.EditorView.updateListener.of((update) => { if (update.docChanged && !updating) { updating = true; $$code = update.state.doc.toString(); updating = false } })
+      const startState = cmState.EditorState.create({ doc: $$initialCode, extensions: [cmBasic.basicSetup, cmPython.python(), updateListener] })
+      editorView = new cmView.EditorView({ state: startState, parent: editorEl })
+      effect(() => { if (!updating && editorView) { const currentDoc = editorView.state.doc.toString(); if ($$code !== currentDoc) { updating = true; editorView.dispatch({ changes: { from: 0, to: currentDoc.length, insert: $$code } }); updating = false } } })
+    }
+    requestAnimationFrame(initEditor)
+    onCleanup(() => { editorView?.destroy() })
+  </script>
+  <style>:host { display: block; width: 100%; min-height: 200px; } .cm-editor { height: 100%; font-size: 14px; }</style>
+  <div data-ref="editorNode"></div>
+</template>
+      <code-input></code-input>
+
+<div style="border: 2px solid red; padding: 20px; margin: 20px;">
+  Test div - if you see this, HTML is rendering
+  <code-input></code-input>
+</div>
+  </main>
+
+  <aside 
+    id="aside"
+    class="box"  
+    data-show="$_aside"
+    data-style:grid-area="`${1+$_header}/3/${3+!$_footer}/4`"
+  >
+    <header>Tools</header>
+    <section>
+      <div><button data-on:click="$debug = !$debug">debug</button></div>
+      <hr>
+      <strong> Signal inspector </strong>
+      <div data-text="'header: '  + ($_header)"></div>
+      <div data-text="'nav: '   + ($_nav)"></div>
+      <div data-text="'nav_wide: ' + ($_nav-wide)"></div>  
+      <div data-text="'aside: ' + ($_aside)"></div>
+      <div data-text="'footer: '  + ($_footer)"></div>
+      <div data-text="'width: ' + ($_width)"></div>  
+      <div data-text="'height: ' + ($_height)"></div>  
+    </section>
+  </aside>
+    
+
+
+
+
+
+  </body>
+    
+</html>
+

@@ -3,116 +3,104 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>A Datastar Pro Layout Template</title>
+    <title>A Datastar Pro Page</title>
     <link href="style.css" rel="stylesheet" />
-    <script type="module" src="datastar-inspector.js"></script>
+    <!-- <script type="module" src="datastar-inspector.js"></script> -->
     <script type="module" src="datastar-pro-rocket.js"></script>
   </head>
 
   <body
-    class="layout theme-dodger-tint"
+    class="layout"
+    style="display:grid;"
     data-class:debug="$debug"
     data-signals="{_header: true, _nav: true, _footer: false, _aside: false, theme: 'light'}"
     data-on-resize="$_width = window.innerWidth; $_height = window.innerHeight"
   >
+    <header id="header" style="grid-area:1/1/2/4" >
+      <div
+          class="panel box"
+          style="display: grid;" 
+        >
+          <!-- ----- HEADER LEFT----- -->
+          <div style="grid-area:1/1/-1/2; ">
+            <button data-on:click="$_nav= !$_nav" >
+              <svg  xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-menu-icon lucide-square-menu"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h10"/></svg>
+            </button>
+          </div>
 
-    
-    <header 
-      id="header" 
-      class="panel box"
-      style="grid-area:1/1/2/4"
-    >
-      <!-- ----- HEADER LEFT ----- -->
-      <div style="grid-area:1/1/-1/2; ">
-        <button 
-          class="icon-button"
-          aria-label="menu toggle"
-          data-on:click__viewtransition="$_nav= !$_nav"
-          >
-          <!-- <span> -->
-          <!--   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus" style="transition: transform 0.3s ease;" data-style:transform="$_nav ? 'rotate(135deg)' : ''"> <path d="M5 12h14"/><path d="M12 5v14"/> </svg> -->
-          <!-- </span> -->
-          Nav
-        </button>
-      </div>
-      <!-- ----- HEADER MIDDLE----- -->
-      <div style="grid-area:1/2/-1/3">
-        <strong style="margin:0; display:inline-block">Layout Demo</strong>
-        <small>with <a href="data-star.dev">data-star</a></small>
-      </div>
+          <!-- ----- HEADER MIDDLE----- -->
+          <div style="grid-area:1/2/-1/3">
+            <strong style="margin:0; display:inline-block">Layout Demo</strong>
+            <small>with <a href="data-star.dev">data-star</a></small>
+          </div>
 
-      <!-- ----- HEADER RIGHT----- -->
-      <div style="grid-area:1/-2/-1/-1;inset:0; margin:auto;">
-        <button data-on:click__viewtransition="$_aside = !$_aside">
-          <span></span>Aside</button>
-        <button data-on:click__viewtransition="$_footer  = !$_footer">Footer</button>
+          <!-- ----- HEADER RIGHT----- -->
+          <div style="grid-area:1/3/-1/4; ">
+            <button data-on:click__viewtransition="$_aside = !$_aside">
+              <span></span>Aside</button>
+            <button data-on:click__viewtransition="$_footer  = !$_footer">Footer</button>
+          </div>
+
       </div>
     </header>
 
 <!--    <nav  data-attr:popover="$_width < 667" >  -->
   <nav 
     class="box v-stack" 
-    style="display:none;"
-    data-show="$_nav"     
+    data-class:vh="!$_nav"
     data-style:grid-area="`${1+$_header}/1/${3+!$_footer}/2`"
   >
-    <header style="display:grid; grid-template-rows: auto 1fr;">
-          <a href="/index.html" style="gap: 10px; display: flex; align-items: center;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M42.63 21.85L26 7.64a3 3 0 0 0-3.9 0L5.37 21.85a2.43 2.43 0 0 0-.29 3.44a2.39 2.39 0 0 0 1.92.87h2.09v13.29a1.63 1.63 0 0 0 1.63 1.63h7.35a1.63 1.63 0 0 0 1.63-1.63v-8.18a1 1 0 0 1 1-1h6.64a1 1 0 0 1 1 1v8.18a1.63 1.63 0 0 0 1.63 1.63h7.35a1.63 1.63 0 0 0 1.63-1.63V26.16H41a2.44 2.44 0 0 0 1.59-4.31Z" stroke-width="1"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M32.45 13.18V7.92a.4.4 0 0 1 .39-.39h5.68a.4.4 0 0 1 .39.39h0v10.75" stroke-width="1"/></svg>
+        <p>nav &gt header </p>
+      <a href="/index.html">
         <span>Home</span>
       </a>
-      <hr>
-    </header>
-    <section>
-        <div style="display:grid; grid-template-rows: auto 1fr;">
-          <a href="/index.html" style="gap: 10px; display: flex; align-items: center;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M42.63 21.85L26 7.64a3 3 0 0 0-3.9 0L5.37 21.85a2.43 2.43 0 0 0-.29 3.44a2.39 2.39 0 0 0 1.92.87h2.09v13.29a1.63 1.63 0 0 0 1.63 1.63h7.35a1.63 1.63 0 0 0 1.63-1.63v-8.18a1 1 0 0 1 1-1h6.64a1 1 0 0 1 1 1v8.18a1.63 1.63 0 0 0 1.63 1.63h7.35a1.63 1.63 0 0 0 1.63-1.63V26.16H41a2.44 2.44 0 0 0 1.59-4.31Z" stroke-width="1"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M32.45 13.18V7.92a.4.4 0 0 1 .39-.39h5.68a.4.4 0 0 1 .39.39h0v10.75" stroke-width="1"/></svg>
-            <span>Home</span>
-          </a>
-          <a href="/index.html" style="gap: 10px; display: flex; align-items: center;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M15.314 29.329c0-2.074 1.659-3.734 3.595-3.734s3.733 1.66 3.733 3.734c0 .968-.415 1.935-1.106 2.627c-1.521 1.244-6.222 4.84-6.222 4.84h7.328m2.993-.946c.773.648 1.608.945 3.482.945h.437a2.8 2.8 0 0 0 2.8-2.8v0a2.8 2.8 0 0 0-2.8-2.798m-3.921-4.667c.775-.645 1.61-.94 3.486-.935l.435.003a2.8 2.8 0 0 1 2.8 2.8v0a2.8 2.8 0 0 1-2.8 2.799m-2.152 0h2.152" stroke-width="1"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M11.532 9.567h24.936a4 4 0 0 1 4 4V38.5a4 4 0 0 1-4 4H11.532a4 4 0 0 1-4-4V13.567a4 4 0 0 1 4-4M13.715 5.5v4.068M34.14 5.5v4.068M9.731 19.89h28.36" stroke-width="1"/></svg>
-            <span>Calsdfsdendar</span>
-          </a>
-          <a href="/index.html" style="gap: 10px; display: flex; align-items: center;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M15.314 29.329c0-2.074 1.659-3.734 3.595-3.734s3.733 1.66 3.733 3.734c0 .968-.415 1.935-1.106 2.627c-1.521 1.244-6.222 4.84-6.222 4.84h7.328m2.993-.946c.773.648 1.608.945 3.482.945h.437a2.8 2.8 0 0 0 2.8-2.8v0a2.8 2.8 0 0 0-2.8-2.798m-3.921-4.667c.775-.645 1.61-.94 3.486-.935l.435.003a2.8 2.8 0 0 1 2.8 2.8v0a2.8 2.8 0 0 1-2.8 2.799m-2.152 0h2.152" stroke-width="1"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M11.532 9.567h24.936a4 4 0 0 1 4 4V38.5a4 4 0 0 1-4 4H11.532a4 4 0 0 1-4-4V13.567a4 4 0 0 1 4-4M13.715 5.5v4.068M34.14 5.5v4.068M9.731 19.89h28.36" stroke-width="1"/></svg>
-            <span style="display:contents; inset:0;margin:auto;">Calendar</span>
-          </a>
-          <a href="/index.html" style="gap: var(--size-1); display: flex; align-items: center;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pinned-icon lucide-map-pinned"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712"/></svg>
-            <span>Map</span>
-          </a>
-          <a href="/index.html" style="gap: var(--size-1); display: flex; align-items: center;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pinned-icon lucide-map-pinned"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712"/></svg>
-            <span>Map</span>
-            <span style="display: relative">5</span>
-          </a>
-
-        </div>
-    </section>
-    <footer>
-
-      <button href="/index.html" style="gap: 10px; display: flex; align-items: center;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M39.23 26a17 17 0 0 0 .14-2a17 17 0 0 0-.14-2l4.33-3.39a1 1 0 0 0 .25-1.31l-4.1-7.11a1 1 0 0 0-1.25-.44l-5.11 2.06a15.7 15.7 0 0 0-3.46-2l-.77-5.43a1 1 0 0 0-1-.86H19.9a1 1 0 0 0-1 .86l-.77 5.43a15.4 15.4 0 0 0-3.46 2L9.54 9.75a1 1 0 0 0-1.25.44l-4.1 7.11a1 1 0 0 0 .25 1.31L8.76 22a17 17 0 0 0-.14 2a17 17 0 0 0 .14 2l-4.32 3.39a1 1 0 0 0-.25 1.31l4.1 7.11a1 1 0 0 0 1.25.44l5.11-2.06a15.7 15.7 0 0 0 3.46 2l.77 5.43a1 1 0 0 0 1 .86h8.2a1 1 0 0 0 1-.86l.77-5.43a15.4 15.4 0 0 0 3.46-2l5.11 2.06a1 1 0 0 0 1.25-.44l4.1-7.11a1 1 0 0 0-.25-1.31ZM24 31.18A7.18 7.18 0 1 1 31.17 24A7.17 7.17 0 0 1 24 31.18" stroke-width="1"/></svg>
-        <span>colapse</span>
-      </button>
-      <hr>
-      <a href="/index.html" style="gap: 10px; display: flex; align-items: center;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M39.23 26a17 17 0 0 0 .14-2a17 17 0 0 0-.14-2l4.33-3.39a1 1 0 0 0 .25-1.31l-4.1-7.11a1 1 0 0 0-1.25-.44l-5.11 2.06a15.7 15.7 0 0 0-3.46-2l-.77-5.43a1 1 0 0 0-1-.86H19.9a1 1 0 0 0-1 .86l-.77 5.43a15.4 15.4 0 0 0-3.46 2L9.54 9.75a1 1 0 0 0-1.25.44l-4.1 7.11a1 1 0 0 0 .25 1.31L8.76 22a17 17 0 0 0-.14 2a17 17 0 0 0 .14 2l-4.32 3.39a1 1 0 0 0-.25 1.31l4.1 7.11a1 1 0 0 0 1.25.44l5.11-2.06a15.7 15.7 0 0 0 3.46 2l.77 5.43a1 1 0 0 0 1 .86h8.2a1 1 0 0 0 1-.86l.77-5.43a15.4 15.4 0 0 0 3.46-2l5.11 2.06a1 1 0 0 0 1.25-.44l4.1-7.11a1 1 0 0 0-.25-1.31ZM24 31.18A7.18 7.18 0 1 1 31.17 24A7.17 7.17 0 0 1 24 31.18" stroke-width="1"/></svg>
-        <span>Settings</span>
-      </a>
-    </footer>
   </nav>
 
   <main 
     class="box"
     data-style:grid-area="`${1+$_header}/${1+$_nav}/${3+!$_footer}/${3+!$_aside}`"
     >
-      <a href="">refresh</a>
+<template data-rocket:code-input
+          data-props:initialCode="string|=print('Hello, World!')"
+          data-import:cmView="https://cdn.jsdelivr.net/npm/@codemirror/view@6/+esm"
+          data-import:cmState="https://cdn.jsdelivr.net/npm/@codemirror/state@6/+esm"
+          data-import:cmPython="https://cdn.jsdelivr.net/npm/@codemirror/lang-python@6/+esm"
+          data-import:cmBasic="https://cdn.jsdelivr.net/npm/codemirror@6/+esm"
+>
+  <script>
+    $$code = $$initialCode
+    let editorView = null
+    let updating = false
+    const editorEl = $$editorNode
+    if (!editorEl) { console.error('[CodeInput] Editor element not found'); return }
+    
+    function initEditor() {
+      if (typeof cmView === 'undefined' || typeof cmState === 'undefined' || typeof cmPython === 'undefined' || typeof cmBasic === 'undefined') {
+        requestAnimationFrame(initEditor)
+        return
+      }
+      const updateListener = cmView.EditorView.updateListener.of((update) => { if (update.docChanged && !updating) { updating = true; $$code = update.state.doc.toString(); updating = false } })
+      const startState = cmState.EditorState.create({ doc: $$initialCode, extensions: [cmBasic.basicSetup, cmPython.python(), updateListener] })
+      editorView = new cmView.EditorView({ state: startState, parent: editorEl })
+      effect(() => { if (!updating && editorView) { const currentDoc = editorView.state.doc.toString(); if ($$code !== currentDoc) { updating = true; editorView.dispatch({ changes: { from: 0, to: currentDoc.length, insert: $$code } }); updating = false } } })
+    }
+    requestAnimationFrame(initEditor)
+    onCleanup(() => { editorView?.destroy() })
+  </script>
+  <style>:host { display: block; width: 100%; min-height: 200px; } .cm-editor { height: 100%; font-size: 14px; }</style>
+  <div data-ref="editorNode"></div>
+</template>
+      <code-input></code-input>
+
+<div style="border: 2px solid red; padding: 20px; margin: 20px;">
+  Test div - if you see this, HTML is rendering
+  <code-input></code-input>
+</div>
   </main>
 
   <aside 
+    id="aside"
     class="box"  
-    style="display:none;"
     data-show="$_aside"
     data-style:grid-area="`${1+$_header}/3/${3+!$_footer}/4`"
   >
@@ -132,13 +120,8 @@
   </aside>
     
 
-  <footer 
-    class="box" 
-    data-show="$_footer"
-    data-style:grid-area="'3/1/4/4'"
-  >
-    <p>Footer...
-  </footer>
+
+
 
 
   </body>
